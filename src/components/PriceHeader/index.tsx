@@ -3,6 +3,8 @@ import { formatPrice } from '@/utils/formatters';
 import { Badge } from '@/components/reui/badge';
 import { PriceHeaderProps } from './types';
 
+import btcLogo from '@/assets/btc.svg';
+
 const PriceHeader: React.FC<PriceHeaderProps> = ({
     currentPrice,
     priceChange,
@@ -15,22 +17,34 @@ const PriceHeader: React.FC<PriceHeaderProps> = ({
     const directionClass =
         priceDirection === 'up' ? 'flash-green' : priceDirection === 'down' ? 'flash-red' : '';
 
-    const connectionLabel =
-        connectionStatus === 'connected' ? 'Connected' : connectionStatus === 'connecting' ? 'Connecting...' : 'Disconnected';
-    const connectionColor =
-        connectionStatus === 'connected' ? 'text-green-400' : connectionStatus === 'connecting' ? 'text-yellow-400' : 'text-red-400';
-    const dotColor =
-        connectionStatus === 'connected' ? 'bg-green-500' : connectionStatus === 'connecting' ? 'bg-yellow-500' : 'bg-red-500';
+    const CONNECTION_CONFIG = {
+        connected: {
+            label: 'Connected',
+            color: 'text-green-400',
+            dotColor: 'bg-green-500',
+        },
+        connecting: {
+            label: 'Connecting...',
+            color: 'text-yellow-400',
+            dotColor: 'bg-yellow-500',
+        },
+        disconnected: {
+            label: 'Disconnected',
+            color: 'text-red-400',
+            dotColor: 'bg-red-500',
+        },
+    } as const;
+
+    const { label: connectionLabel, color: connectionColor, dotColor } =
+        CONNECTION_CONFIG[connectionStatus as keyof typeof CONNECTION_CONFIG] || CONNECTION_CONFIG.disconnected;
 
     return (
         <div className="glass-card rounded-2xl px-6 py-5 sm:px-8 sm:py-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div className="flex items-center gap-5">
                     <div className="relative shrink-0">
-                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/25">
-                            <svg viewBox="0 0 24 24" className="w-8 h-8 text-white" fill="currentColor">
-                                <path d="M11.5 11.5V7.5H13.5C14.05 7.5 14.5 7.95 14.5 8.5V10.5C14.5 11.05 14.05 11.5 13.5 11.5H11.5ZM11.5 16.5V12.5H14C14.55 12.5 15 12.95 15 13.5V15.5C15 16.05 14.55 16.5 14 16.5H11.5ZM9 20V18H10.5V6H9V4H12V6H13.5C15.16 6 16.5 7.34 16.5 9V10C16.5 10.83 16.17 11.58 15.63 12.13C16.37 12.7 16.85 13.6 16.95 14.59C17.15 16.43 15.78 18 14 18H12V20H9Z" />
-                            </svg>
+                        <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-lg transform hover:scale-105 transition-transform duration-200">
+                            <img src={btcLogo} alt="BTC" className="w-full h-full object-cover rounded-full" />
                         </div>
                         <div className={`absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-bg-card ${dotColor} ${connectionStatus === 'connected' ? 'animate-pulse-live' : ''}`} />
                     </div>
