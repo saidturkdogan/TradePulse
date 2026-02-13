@@ -1,4 +1,4 @@
-# Binance BTC/USDT Live Dashboard
+# TradePulse
 
 A modern, high-performance cryptocurrency trading dashboard built with React, TypeScript, and Tailwind CSS. It connects to the Binance WebSocket API to provide real-time price updates, interactive charts, and detailed trading statistics for the BTC/USDT pair.
 
